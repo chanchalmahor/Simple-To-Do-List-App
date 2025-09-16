@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple To-Do List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 To-Do List</h1>
+
+        <!-- Add Task -->
+        <form action="/add" method="POST">
+            <input type="text" name="task" placeholder="Enter new task" required>
+            <button type="submit">Add</button>
+        </form>
+
+        <!-- Task List -->
+        <ul>
+            {% for task in tasks %}
+                <li>
+                    {% if task[2] == 1 %}
+                        <s>{{ task[1] }}</s>
+                    {% else %}
+                        {{ task[1] }}
+                        <a href="/done/{{ task[0] }}">✔️</a>
+                    {% endif %}
+                    <a href="/delete/{{ task[0] }}">🗑️</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
